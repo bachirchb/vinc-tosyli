@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check List Pont Roulant</title>
+
+<link rel="stylesheet" href="Vinccss.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+
+<div class="container" id="report">
+
+<h1>Check List Pont Roulant</h1>
+
+<div class="info">
+
+<div>
+<label>Nom opérateur</label>
+<input type="text" placeholder="Nom complet">
+</div>
+
+<div>
+<label>Date</label>
+<input type="date">
+</div>
+
+</div>
+
+<table>
+<tr>
+<th>Équipement</th>
+<th>État</th>
+<th>Remarque</th>
+</tr>
+
+<tr>
+<td>Casque</td>
+<td>
+<select>
+<option>OK</option>
+<option>Manquant</option>
+<option>Défectueux</option>
+</select>
+</td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Gants</td>
+<td>
+<select>
+<option>OK</option>
+<option>Manquant</option>
+<option>Défectueux</option>
+</select>
+</td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Chaussures de sécurité</td>
+<td>
+<select>
+<option>OK</option>
+<option>Manquant</option>
+<option>Défectueux</option>
+</select>
+</td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Radio Communication</td>
+<td>
+<select>
+<option>OK</option>
+<option>Manquant</option>
+<option>Défectueux</option>
+</select>
+</td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Frein Pont</td>
+<td>
+<select>
+<option>OK</option>
+<option>Défectueux</option>
+</select>
+</td>
+<td><input type="text"></td>
+</tr>
+
+<tr>
+<td>Klaxon</td>
+<td>
+<select>
+<option>OK</option>
+<option>Défectueux</option>
+</select>
+</td>
+<td><input type="text"></td>
+</tr>
+
+</table>
+
+<textarea rows="4" placeholder="Observations générales..."></textarea>
+
+<div class="buttons">
+<button class="print-btn" onclick="window.print()">Imprimer</button>
+<button class="pdf-btn" onclick="savePDF()">Enregistrer PDF</button>
+</div>
+
+</div>
+
+<script>
+function savePDF() {
+    const element = document.getElementById("report");
+
+    const options = {
+        margin: 0.5,
+        filename: 'Checklist_Pont_Roulant.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+    };
+
+    html2pdf().set(options).from(element).save();
+}
+</script>
+
+</body>
+</html>
